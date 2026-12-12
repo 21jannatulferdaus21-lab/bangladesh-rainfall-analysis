@@ -16,6 +16,11 @@ Bangladesh is among the most flood-prone countries in the world, and rainfall is
 3. Is rainfall changing over time, using a fair like-for-like comparison?
 4. Which stations have the most extreme months?
 5. Do the other weather columns help explain rainfall?
+## Business problems solved
+1. **When should flood preparedness and drainage resources be concentrated?**
+   Solved by the seasonality analysis: the monsoon (June to September) delivers about 72% of annual rainfall, with a peak in July.
+2. **Which regions face the highest rainfall and extreme-rainfall risk?**
+   Solved by the station analysis: Sylhet, Teknaf and Cox's Bazar have the highest rainfall and the most months above 500 mm, about 2.5 to 3 times more than north-western stations.
 
 ## Key findings
 - **The monsoon (Jun–Sep) delivers about 72% of all rain**; July is the wettest month. Winter (Dec–Feb) gives only about 1.5%.
