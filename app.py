@@ -10,9 +10,7 @@ MONTH_ORDER = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "O
 SEASON_ORDER = ["Winter", "Pre-monsoon", "Monsoon", "Post-monsoon"]
 
 
-@st.cache_data
-def load_data() -> pd.DataFrame:
-    return pd.read_csv("data/cleaned_rainfall.csv", parse_dates=["date"])
+
 
 
 df = load_data()
