@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| 🔗 **Live dashboard** | `ADD YOUR STREAMLIT LINK HERE` |
-| 📊 **Dataset** | `ADD DATASET LINK HERE` (file used: `Final-Rainfall_Report.csv`) |
-| 📓 **Analysis notebook** | [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb) |
+| 🔗 **Live dashboard** | [Open the Streamlit dashboard](https://bangladesh-rainfall-analysis-ddzsqek3yhjgwkz4n6tswm.streamlit.app) |
+| 📊 **Dataset** | [Bangladesh Historical Rainfall and Meteorological Dataset (Mendeley Data)](https://data.mendeley.com/datasets/2yhkdcw64t/2) (file used: `Final-Rainfall_Report.csv`) |
+| 📓 **Analysis notebook** | [analysis.ipynb](analysis.ipynb) |
 
 ## Problem statement
 Bangladesh is among the most flood-prone countries in the world, and rainfall is the main driver. This project analyses monthly station-level rainfall and weather data (**35 stations, 1950–2022**) to answer:
@@ -26,7 +26,7 @@ Bangladesh is among the most flood-prone countries in the world, and rainfall is
 
 | Seasonality | Stations | Why cleaning matters |
 |---|---|---|
-| ![](images/seasonality.png) | ![](images/stations.png) | ![](images/cleaning_matters.png) |
+| ![](seasonality.png) | ![](stations.png) | ![](cleaning_matters.png) |
 
 ## Data cleaning (summary)
 | Problem | Action |
@@ -44,19 +44,17 @@ Filters for years, stations and seasons · KPI cards · long-record-station tren
 ## Run locally
 ```bash
 pip install -r requirements.txt
-python clean_data.py        # optional: regenerates data/cleaned_rainfall.csv
 streamlit run app.py
 ```
 
 ## Project structure
 ```
-├── app.py                      Streamlit dashboard
-├── clean_data.py               Reproducible cleaning pipeline
-├── notebooks/analysis.ipynb    Full analysis with charts and insights
-├── data/
-│   ├── raw_rainfall_report.csv Original file
-│   └── cleaned_rainfall.csv    Output of clean_data.py
-├── images/                     Charts used in this README
+├── app.py                   Streamlit dashboard
+├── clean_data.py            Cleaning pipeline
+├── analysis.ipynb           Full analysis with charts and insights
+├── raw_rainfall_report.csv  Original data file
+├── cleaned_rainfall.csv     Cleaned data
+├── *.png                    Charts used in this README
 └── requirements.txt
 ```
 
@@ -65,6 +63,11 @@ streamlit run app.py
 - Monthly totals hide short, intense events that cause flash floods.
 - The `Rainfall_In_Future` column is undocumented, so it was not used as a prediction target.
 - No station coordinates in the data, so no true map.
+
+## Data source and citation
+Diptho, R. A., Ghosh, P., & Basak, S. (2026). *Bangladesh Historical Rainfall and Meteorological Dataset for Future Rainfall Prediction* (Version 2). Mendeley Data. https://doi.org/10.17632/2yhkdcw64t.2
+
+Licensed under CC BY 4.0. The file I used contained about 115,000 blank rows, which were removed during cleaning (see the cleaning table above).
 
 ## Tools
 Python · pandas · NumPy · SciPy · Matplotlib · Seaborn · Plotly · Streamlit
