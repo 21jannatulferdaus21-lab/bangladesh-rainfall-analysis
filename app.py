@@ -1,4 +1,6 @@
 """Bangladesh Rainfall Dashboard (1950-2022) - Streamlit app."""
+from pathlib import Path
+
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -10,7 +12,14 @@ MONTH_ORDER = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "O
 SEASON_ORDER = ["Winter", "Pre-monsoon", "Monsoon", "Post-monsoon"]
 
 
-
+@st.cache_data
+def load_data() -> pd.DataFrame:
+    # Works whether the CSV is in the repo root or in a data/ folder
+    for path in ("cleaned_rainfall.csv", "data/cleaned_rainfall.csv"):
+        if Path(path).exists():
+            return pd.read_csv(path, parse_dates=["date"])
+    st.error("cleaned_rainfall.csv not found in the repository.")
+    st.stop()
 
 
 df = load_data()
